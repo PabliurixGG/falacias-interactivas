@@ -1,0 +1,415 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Mapa Interactivo de Falacias - Lewis Vaughn&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-enter { animation: fadeIn 0.2s ease-out; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeIn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: scale(0.95); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: scale(1); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.correct-answer { border: 2px solid #10b981; background-color: #ecfdf5; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.wrong-answer { border: 2px solid #ef4444; background-color: #fef2f2; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.search-highlight { background-color: #fef08a; border-radius: 4px; padding: 0 2px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-slate-50 text-slate-900 min-h-screen"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-7xl mx-auto px-4 py-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Encabezado --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="text-center mb-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-indigo-600 font-bold tracking-widest uppercase text-xs"&gt;Pensamiento Crítico&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-4xl md:text-5xl font-extrabold mt-2 text-slate-800"&gt;El Arte de la Falacia&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-500 mt-4 text-lg max-w-2xl mx-auto"&gt;Basado en la categorización de Lewis Vaughn en &lt;i&gt;The Power of Critical Thinking&lt;/i&gt;.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-8 flex flex-wrap justify-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#map-section" class="bg-slate-800 text-white px-6 py-3 rounded-full font-bold hover:bg-slate-700 transition shadow-md"&gt;Explorar Mapa&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#quiz-section" class="bg-indigo-600 text-white px-6 py-3 rounded-full font-bold hover:bg-indigo-700 transition shadow-lg"&gt;Desafío del Test&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#lab-section" class="bg-emerald-600 text-white px-6 py-3 rounded-full font-bold hover:bg-emerald-700 transition shadow-lg"&gt;Laboratorio de Análisis&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- BUSCADOR RÁPIDO --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-xl mx-auto mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="fallacy-search" placeholder="Busca una falacia (ej. 'Ad Hominem', 'Analogía')..."<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>class="w-full pl-12 pr-4 py-4 rounded-2xl border border-slate-200 shadow-sm focus:ring-4 focus:ring-indigo-100 focus:border-indigo-400 transition-all outline-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="absolute left-4 top-4 text-slate-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Nodo Central --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="map-section" class="flex justify-center mb-20 pt-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-slate-800 text-white p-8 rounded-3xl shadow-2xl max-w-md text-center border-4 border-slate-700 transform transition hover:scale-105 cursor-default"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-slate-700 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-bold"&gt;Falacias Lógicas&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-slate-400 mt-2 text-sm"&gt;Errores de razonamiento y técnicas de persuasión que socavan la validez de un argumento.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Ramas del Mapa --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-1 lg:grid-cols-3 gap-8 relative mb-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- RAMA: PREMISAS IRRELEVANTES --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section id="branch-irrelevantes-section" class="bg-amber-50 rounded-3xl p-6 border-t-8 border-amber-500 shadow-sm transition-all duration-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-4 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-amber-500 text-white p-3 rounded-xl shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-bold text-xl text-slate-800"&gt;Premisas Irrelevantes&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-amber-700 font-medium italic"&gt;Sin conexión lógica&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-3" id="branch-irrelevantes"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- RAMA: PREMISAS INACEPTABLES --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section id="branch-inaceptables-section" class="bg-rose-50 rounded-3xl p-6 border-t-8 border-rose-500 shadow-sm transition-all duration-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-4 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-rose-500 text-white p-3 rounded-xl shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-bold text-xl text-slate-800"&gt;Premisas Inaceptables&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-rose-700 font-medium italic"&gt;Base defectuosa o débil&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-3" id="branch-inaceptables"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- RAMA: PERSUADORES --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section id="branch-persuadores-section" class="bg-purple-50 rounded-3xl p-6 border-t-8 border-purple-600 shadow-sm transition-all duration-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-4 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-purple-600 text-white p-3 rounded-xl shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-bold text-xl text-slate-800"&gt;Persuadores Retóricos&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-purple-700 font-medium italic"&gt;Manipulación lingüística&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-3" id="branch-persuadores"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- SECCIÓN DE QUIZ --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="quiz-section" class="max-w-4xl mx-auto bg-white rounded-3xl p-8 shadow-xl border border-slate-200 mb-24 scroll-mt-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl font-extrabold text-slate-800"&gt;Desafío de Identificación&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-slate-500"&gt;¿Puedes detectar la falla en estos argumentos?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-2xl font-bold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Puntos: &lt;span id="score-val"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="quiz-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="question-card" class="bg-slate-50 p-6 rounded-2xl mb-6 border border-slate-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span id="question-category" class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-bold uppercase mb-4 inline-block tracking-wider"&gt;Escenario&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p id="question-text" class="text-xl font-medium text-slate-800 italic leading-relaxed"&gt;Cargando desafío...&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Opciones generadas dinámicamente --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="feedback-area" class="mt-8 hidden p-6 rounded-2xl transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-start gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="feedback-icon" class="p-2 rounded-full"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 id="feedback-title" class="font-bold text-lg"&gt;&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p id="feedback-text" class="text-slate-600"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="next-btn" class="mt-6 w-full bg-slate-800 text-white py-3 rounded-xl font-bold hover:bg-slate-700 transition"&gt;Siguiente Desafío&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- SECCIÓN DE LABORATORIO (Sandbox) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="lab-section" class="max-w-4xl mx-auto bg-emerald-50 rounded-3xl p-8 shadow-xl border border-emerald-200 scroll-mt-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-3xl font-extrabold text-emerald-900"&gt;Laboratorio de Análisis de Argumentos&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-emerald-700"&gt;Pon a prueba tus propios argumentos o los que encuentres en internet.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-emerald-900 font-bold mb-2"&gt;Ingresa el argumento aquí:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;textarea id="lab-input" rows="6" class="w-full p-4 rounded-2xl border border-emerald-200 focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 outline-none transition-all resize-none" placeholder="Escribe algo como: 'Debemos prohibir los videojuegos porque mi primo se volvió agresivo tras jugar uno...'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="clear-lab" class="mt-4 text-emerald-700 text-sm font-semibold hover:underline flex items-center gap-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Limpiar texto</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="font-bold text-emerald-900 mb-4 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Criterios de Lewis Vaughn</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li class="flex items-start gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" class="mt-1 w-5 h-5 text-emerald-600 rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="font-bold text-slate-800"&gt;Relevancia:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xs text-slate-500"&gt;¿Las premisas realmente apoyan la conclusión o solo distraen?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li class="flex items-start gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" class="mt-1 w-5 h-5 text-emerald-600 rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="font-bold text-slate-800"&gt;Aceptabilidad:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xs text-slate-500"&gt;¿Las razones son verdaderas o altamente probables por sí mismas?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li class="flex items-start gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" class="mt-1 w-5 h-5 text-emerald-600 rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="font-bold text-slate-800"&gt;Suficiencia:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xs text-slate-500"&gt;¿Hay suficientes pruebas para garantizar la conclusión?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-6 pt-4 border-t border-slate-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm italic text-slate-500"&gt;Si marcaste los tres, el argumento es probablemente sólido.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;footer class="mt-20 pt-8 border-t border-slate-200 text-center text-slate-400 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Mapa Mental Interactivo • Sistema de Evaluación Dinámica • Universidad de Guadalajara&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Modal para Detalles --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden modal-enter"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="modal-header" class="p-6 flex justify-between items-center text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="modal-icon-container"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h4 id="modal-title" class="text-2xl font-bold"&gt;&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeModal()" class="p-2 hover:bg-white/20 rounded-full transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2"&gt;Definición Técnica&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p id="modal-def" class="text-lg text-slate-700 font-medium leading-relaxed"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-slate-50 p-6 rounded-2xl border border-slate-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2"&gt;Ejemplo Práctico&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p id="modal-ex" class="text-slate-600 italic"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="p-4 bg-slate-50 flex justify-end"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeModal()" class="px-6 py-2 bg-slate-800 text-white font-bold rounded-xl hover:bg-slate-700 transition"&gt;Entendido&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const data = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>branch: 'irrelevantes',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>color: 'bg-amber-500',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>items: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Genética', def: 'Juzgar una idea basándose únicamente en su origen histórico o fuente.', ex: 'Esa teoría debe ser falsa porque surgió en un país con dictadura.' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Ad Hominem', def: 'Atacar el carácter de quien argumenta en lugar de refutar su argumento.', ex: 'No escuches su plan económico; ni siquiera terminó la universidad.' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Hombre de Paja', def: 'Distorsionar la postura del oponente para que sea más fácil de atacar.', ex: 'Él quiere reducir el presupuesto militar; básicamente nos quiere dejar indefensos.' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Pista Falsa', def: 'Introducir un tema irrelevante para desviar la atención del argumento principal.', ex: 'Me critican por la corrupción, ¿pero por qué no hablan de la crisis mundial?' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Apelación Popular', def: 'Argumentar que algo es cierto solo porque muchas personas lo creen así.', ex: 'Esta dieta es la mejor porque millones de personas la siguen.' }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>branch: 'inaceptables',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>color: 'bg-rose-500',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>items: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Petición de Principio', def: 'Argumentar en círculos donde la conclusión ya está asumida en las premisas.', ex: 'El boxeo es peligroso porque es un deporte que causa daño físico.' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Falso Dilema', def: 'Presentar solo dos opciones como si fueran las únicas posibles.', ex: 'O aprobamos este impuesto o el país se va a la quiebra mañana.' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Pendiente Resbaladiza', def: 'Afirmar que un pequeño paso llevará inevitablemente a una cadena de desastres.', ex: 'Si dejamos que los niños elijan su cena, pronto dejarán de ir a la escuela.' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Generalización Apresurada', def: 'Sacar una conclusión general basada en una muestra demasiado pequeña.', ex: 'Conocí a dos artistas y ambos eran impuntuales; todos los artistas lo son.' }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>branch: 'persuadores',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>color: 'bg-purple-600',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>items: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Eufemismos', def: 'Usar palabras suaves para cambiar la percepción emocional de un hecho.', ex: "Reajuste de precios (en lugar de aumento excesivo)." },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Innuendo', def: 'Sugerir algo negativo sin decirlo directamente mediante insinuaciones.', ex: 'Me sorprende que hoy Juan haya llegado sobrio a la oficina.' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Preguntas Cargadas', def: 'Preguntas que asumen una culpa o hecho no probado para forzar una respuesta.', ex: '¿Ya dejaste de gastarte el dinero de los ahorros en tonterías?' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Hipérbole', def: 'Exageración extravagante para ganar impacto emocional o distorsionar la realidad.', ex: 'Esta ley es la peor tragedia en la historia de la humanidad.' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: 'Sustitutos de Prueba', def: 'Expresiones que sugieren que hay evidencia sin presentarla realmente.', ex: "Como todo el mundo sabe... o Es obvio que..." }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const quizQuestions = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ text: "No podemos aceptar el informe sobre salud mental porque el autor fue expulsado de su escuela hace 30 años.", correct: "Ad Hominem", explanation: "Se ataca a la persona en lugar de evaluar el contenido técnico del informe.", category: "Premisas Irrelevantes" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ text: "Si dejamos que los adolescentes lleguen 10 minutos tarde, pronto acabarán en la cárcel.", correct: "Pendiente Resbaladiza", explanation: "Sugiere una cadena de consecuencias extremas sin evidencia.", category: "Premisas Inaceptables" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ text: "La empresa no despidió a nadie, simplemente realizó una 'optimización estratégica'.", correct: "Eufemismos", explanation: "Se utiliza lenguaje suave para disfrazar una realidad negativa.", category: "Persuadores Retóricos" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ text: "¿Ya decidiste dejar de mentirle a tus padres sobre tus gastos?", correct: "Preguntas Cargadas", explanation: "Asume que el sujeto ya está mintiendo.", category: "Persuadores Retóricos" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ text: "Debes comprar este smartphone porque es el modelo más vendido.", correct: "Apelación Popular", explanation: "Sostiene que la veracidad depende de cuántas personas lo compran.", category: "Premisas Irrelevantes" }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentQuestionIdx = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let score = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderMap() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>data.forEach(group =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const container = document.getElementById(`branch-${group.branch}`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>group.items.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const button = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>button.dataset.name = item.name.toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>button.className = 'fallacy-btn w-full flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-100 hover:border-slate-300 hover:shadow-md transition group text-left';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>button.onclick = () =&gt; openModal(item, group.color);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>button.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-2 h-2 rounded-full ${group.color} group-hover:scale-150 transition-transform"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-semibold text-slate-700"&gt;${item.name}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg class="w-4 h-4 text-slate-300 group-hover:text-slate-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>container.appendChild(button);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Buscador</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('fallacy-search').addEventListener('input', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const term = e.target.value.toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btns = document.querySelectorAll('.fallacy-btn');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>btns.forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (btn.dataset.name.includes(term)) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.style.display = 'flex';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Ocultar secciones vacías</p>
+<p class="p1"><span class="Apple-converted-space">            </span>data.forEach(group =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const section = document.getElementById(`branch-${group.branch}-section`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const visible = Array.from(section.querySelectorAll('.fallacy-btn')).some(b =&gt; b.style.display !== 'none');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>section.style.opacity = visible ? '1' : '0.3';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openModal(item, colorClass) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const modal = document.getElementById('modal');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const header = document.getElementById('modal-header');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const title = document.getElementById('modal-title');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const def = document.getElementById('modal-def');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ex = document.getElementById('modal-ex');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>header.className = `p-6 flex justify-between items-center text-white ${colorClass}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title.innerText = item.name;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>def.innerText = item.def;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ex.innerText = `"${item.ex}"`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeModal() { document.getElementById('modal').classList.add('hidden'); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function loadQuestion() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const question = quizQuestions[currentQuestionIdx];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const qText = document.getElementById('question-text');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const qCat = document.getElementById('question-category');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const optionsContainer = document.getElementById('options-container');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const feedbackArea = document.getElementById('feedback-area');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>feedbackArea.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>qText.innerText = question.text;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>qCat.innerText = question.category;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>optionsContainer.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const allOptionNames = data.flatMap(g =&gt; g.items.map(i =&gt; i.name));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let options = [question.correct];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>while(options.length &lt; 4) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const randomOption = allOptionNames[Math.floor(Math.random() * allOptionNames.length)];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if(!options.includes(randomOption)) options.push(randomOption);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>options.sort(() =&gt; Math.random() - 0.5);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>options.forEach(opt =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const btn = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.className = 'p-4 bg-white border border-slate-200 rounded-xl font-bold hover:bg-indigo-50 hover:border-indigo-200 transition text-slate-700 text-left';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.innerText = opt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.onclick = () =&gt; checkAnswer(opt);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>optionsContainer.appendChild(btn);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function checkAnswer(selected) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const question = quizQuestions[currentQuestionIdx];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const feedbackArea = document.getElementById('feedback-area');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const feedbackTitle = document.getElementById('feedback-title');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const feedbackText = document.getElementById('feedback-text');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const feedbackIcon = document.getElementById('feedback-icon');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btns = document.querySelectorAll('#options-container button');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>btns.forEach(b =&gt; b.disabled = true);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(selected === question.correct) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>score += 10;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('score-val').innerText = score;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedbackArea.className = 'mt-8 p-6 rounded-2xl correct-answer block';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedbackTitle.innerText = "¡Correcto!";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedbackTitle.className = "font-bold text-lg text-emerald-700";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedbackIcon.innerHTML = '&lt;svg class="w-8 h-8 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"&gt;&lt;path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"&gt;&lt;/path&gt;&lt;/svg&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedbackArea.className = 'mt-8 p-6 rounded-2xl wrong-answer block';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedbackTitle.innerText = `Incorrecto. Era ${question.correct}`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedbackTitle.className = "font-bold text-lg text-red-700";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedbackIcon.innerHTML = '&lt;svg class="w-8 h-8 text-red-500" fill="currentColor" viewBox="0 0 20 20"&gt;&lt;path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"&gt;&lt;/path&gt;&lt;/svg&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>feedbackText.innerText = question.explanation;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('next-btn').onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentQuestionIdx = (currentQuestionIdx + 1) % quizQuestions.length;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>loadQuestion();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('clear-lab').onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('lab-input').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('#lab-section input[type="checkbox"]').forEach(c =&gt; c.checked = false);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onclick = (e) =&gt; { if (e.target == modal) closeModal(); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onload = () =&gt; { renderMap(); loadQuestion(); };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
